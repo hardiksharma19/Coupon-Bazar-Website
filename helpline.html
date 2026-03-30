@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupon Bazar Assistant</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Poppins, sans-serif;
+  background: #f2f2f2;
+}
+
+header {
+  background: linear-gradient(90deg,#ff6a00,#ff3c00);
+  padding: 15px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-align:center;
+}
+
+.chat-container {
+  height: calc(100vh - 120px);
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 6px 0;
+  max-width: 85%;
+  font-size: 15px;
+  line-height:1.4em;
+}
+
+.bot {
+  background: white;
+  border-left: 4px solid #ff6a00;
+  align-self: flex-start;
+}
+
+.user {
+  background: #ff6a00;
+  color: white;
+  align-self: flex-end;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #fff;
+  border-top: 1px solid #ddd;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+button {
+  background: #ff6a00;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+<header>🤖 Coupon Bazar Assistant</header>
+
+<div class="chat-container" id="chatArea">
+  <div class="message bot">
+    👋 Hello! Welcome to Coupon Bazar.<br>
+    I'm your support assistant. Ask anything!
+    <br><br>
+    💡 Try: "How to sell coupon?"
+  </div>
+</div>
+
+<div class="input-area">
+  <input id="userInput" type="text" placeholder="Type your message here..." onkeydown="if(event.key==='Enter'){sendMessage()}">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function botBrain(msg){
+  msg = msg.toLowerCase();
+
+  if(msg.includes("sell")) return "🛍️ To sell your coupon:\nGo to **Sell Coupon** page > Upload your coupon > Wait for approval ✅";  
+  if(msg.includes("buy")) return "🛒 To buy coupons, visit **Buy Coupon** page. All coupons are verified ✔️";
+  if(msg.includes("login") || msg.includes("account")) return "🔐 If login issue, try reset password or contact support.";
+  if(msg.includes("support") || msg.includes("contact")) return "📞 Support: +91-XXXXXXXXXX (10AM-6PM)";
+  if(msg.includes("hello") || msg.includes("hi")) return "👋 Hello! How can I assist you today?";
+  if(msg.includes("thanks") || msg.includes("thank you")) return "😊 You're welcome!";
+  if(msg.includes("refund")) return "💰 Refunds are processed only if coupon fails. Contact support.";
+
+  return "🤖 Sorry, I didn't get that. Try asking:\n• How to sell coupon?\n• How to buy coupon?\n• Login help";
+}
+
+function sendMessage() {
+  let input = document.getElementById("userInput");
+  let msg = input.value.trim();
+  if(msg==="") return;
+
+  let chat = document.getElementById("chatArea");
+
+  // user message
+  chat.innerHTML += `<div class="message user">${msg}</div>`;
+  
+  // bot reply
+  setTimeout(()=>{
+    chat.innerHTML += `<div class="message bot">${botBrain(msg)}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 600);
+
+  input.value="";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>

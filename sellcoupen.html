@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell Coupon | Coupon Bazar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #4b9cee;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .sell-box {
+      max-width: 550px;
+      background: #fff;
+      margin: 4rem auto;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.08);
+    }
+
+    .btn-submit {
+      background: #2600ff;
+      color: #fefefe;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #004de8;
+    }
+
+    #loadingText {
+      display: none;
+      font-weight: 600;
+      color: #000dff;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    #successText {
+      display: none;
+      font-weight: 600;
+      color: green;
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sell-box">
+  <h3 class="text-center mb-3" style="color:#0080ff;">Sell Your Coupon</h3>
+  <p class="text-center text-muted mb-4">Fill the details below and upload your coupon</p>
+
+  <form id="sellForm">
+    
+    <div class="mb-3">
+      <label class="form-label">Your Name</label>
+      <input type="text" class="form-control" placeholder="Enter your full name" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" class="form-control" placeholder="Enter phone number" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Coupon Brand</label>
+      <input type="text" class="form-control" placeholder="e.g. Amazon, Myntra, Flipkart" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Coupon Value (₹)</label>
+      <input type="number" class="form-control" placeholder="Enter coupon value" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Selling Price (₹)</label>
+      <input type="number" class="form-control" placeholder="Enter your selling price" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Coupon Expiry Date</label>
+      <input type="date" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Upload Coupon Screenshot / Code</label>
+      <input type="file" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn-submit w-100">Submit Coupon</button>
+    
+    <p id="loadingText">⏳ Checking your coupon... Please wait</p>
+    <p id="successText">🎉 Thank you for using Coupon Bazar! Your coupon submitted successfully ✅</p>
+  </form>
+</div>
+
+<script>
+document.getElementById("sellForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  document.getElementById("loadingText").style.display = "block";
+  document.getElementById("successText").style.display = "none";
+
+  let checkTime = Math.floor(Math.random() * (10 - 5 + 1)) + 5; // 5-10 seconds 
+
+  setTimeout(() => {
+    document.getElementById("loadingText").style.display = "none";
+    document.getElementById("successText").textContent =
+      "🎉 Thank you for using Coupon Bazar! Your coupon submitted successfully ✅";
+    document.getElementById("successText").style.display = "block";
+  }, checkTime * 1000);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

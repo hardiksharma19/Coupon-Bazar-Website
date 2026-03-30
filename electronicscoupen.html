@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics Coupons | Coupon Bazar</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body { font-family: Poppins, sans-serif; background:#eef6ff; }
+.card { border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.card img { border-radius:12px 12px 0 0; }
+.btn-buy { background:#0d6efd; color:#fff; border:none; }
+.btn-buy:hover { background:#0a56c5; }
+</style>
+</head>
+
+<body>
+
+<div class="container py-4">
+  <h2 class="text-center mb-4" style="color:#0d6efd;">Electronics Coupons 🎧📱💻</h2>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="adminele.html" class="active">adminpanel<br></a></li>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+
+  <!-- Coupon Display Section -->
+  <div id="couponList" class="row gy-3"></div>
+</div>
+
+<script>
+let coupons = [];
+
+function addCoupon() {
+  let brand = document.getElementById("brand").value;
+  let product = document.getElementById("product").value;
+  let value = document.getElementById("value").value;
+  let sellPrice = document.getElementById("sellPrice").value;
+  let expiry = document.getElementById("expiry").value;
+  let code = document.getElementById("code").value;
+
+  if(!brand || !product || !value || !sellPrice || !expiry || !code) {
+    alert("❗ Please fill all fields!");
+    return;
+  }
+
+  coupons.push({ brand, product, value, sellPrice, expiry, code });
+
+  displayCoupons();
+
+  document.getElementById("brand").value = "";
+  document.getElementById("product").value = "";
+  document.getElementById("value").value = "";
+  document.getElementById("sellPrice").value = "";
+  document.getElementById("expiry").value = "";
+  document.getElementById("code").value = "";
+}
+
+function displayCoupons() {
+  let list = document.getElementById("couponList");
+  list.innerHTML = "";
+
+  coupons.forEach((c, i) => {
+    list.innerHTML += `
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://via.placeholder.com/300x180?text=${c.brand}+${c.product}" height="180" class="w-100">
+          <div class="p-3">
+            <h5>${c.brand} - ${c.product}</h5>
+            <p>Value: <b>₹${c.value}</b></p>
+            <p>Selling Price: <b>₹${c.sellPrice}</b></p>
+            <p>Expiry: <b>${c.expiry}</b></p>
+            <button class="btn-buy w-100" onclick="buyCoupon('${c.code}')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function buyCoupon(code) {
+  alert("✅ Electronics Coupon Purchased!\n💡 Your Coupon Code: " + code);
+}
+</script>
+
+</body>
+</html>
